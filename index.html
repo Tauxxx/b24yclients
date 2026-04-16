@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YClients × Bitrix24 — Portfolio · Василевский А.В.</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0f12;--bg2:#13161b;--bg3:#1a1e26;--bg4:#20252f;
+  --border:#2a3040;--border2:#3a4555;
+  --text:#e8ecf4;--text2:#8b95a8;--text3:#5a6475;
+  --blue:#4a9eff;--blue2:#1a6fd4;--blue-bg:#0a1f3d;
+  --teal:#2dd4bf;--teal-bg:#042b28;
+  --amber:#f59e0b;--amber-bg:#2a1f05;
+  --green:#22c55e;--green-bg:#052212;
+  --purple:#a78bfa;--purple-bg:#1a0f3d;
+  --coral:#fb923c;--coral-bg:#2a1005;
+  --radius:10px;--radius-lg:16px;
+}
+html{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;scroll-behavior:smooth}
+body{max-width:900px;margin:0 auto;padding:0 24px 80px}
+nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;font-size:12px;font-weight:500;color:var(--text2);text-decoration:none;padding:5px 12px;border-radius:20px;border:1px solid transparent;transition:.2s}
+nav a:hover{color:var(--text);border-color:var(--border2)}
+nav a.active{color:var(--blue);border-color:var(--blue2);background:var(--blue-bg)}
+.hero{padding:64px 0 48px;border-bottom:1px solid var(--border)}
+.hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:600;line-height:1.15;margin-bottom:16px;letter-spacing:-.02em}
+h1 span{color:var(--blue)}
+.hero-sub{font-size:15px;color:var(--text2);max-width:560px;line-height:1.7;margin-bottom:28px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 10px;border-radius:5px;font-weight:500}
+.tag-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue2)}
+.tag-teal{background:var(--teal-bg);color:var(--teal);border:1px solid #1a5952}
+.tag-amber{background:var(--amber-bg);color:var(--amber);border:1px solid #5a3a05}
+.tag-purple{background:var(--purple-bg);color:var(--purple);border:1px solid #3a2a7a}
+.tag-coral{background:var(--coral-bg);color:var(--coral);border:1px solid #5a2a05}
+.tag-green{background:var(--green-bg);color:var(--green);border:1px solid #0a4a1a}
+.role-card{display:inline-flex;gap:12px;align-items:flex-start;padding:16px 20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);margin-top:4px}
+.role-icon{width:36px;height:36px;border-radius:8px;background:var(--blue-bg);border:1px solid var(--blue2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.role-title{font-weight:600;font-size:14px;margin-bottom:2px}
+.role-sub{font-size:12px;color:var(--text2)}
+section{padding:56px 0;border-bottom:1px solid var(--border)}
+h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.section-intro{color:var(--text2);margin-bottom:32px;max-width:640px}
+.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.problem-card{padding:20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);border-left:3px solid}
+.problem-card.p-red{border-left-color:#ef4444}
+.problem-card.p-amber{border-left-color:var(--amber)}
+.problem-card.p-blue{border-left-color:var(--blue)}
+.problem-card.p-purple{border-left-color:var(--purple)}
+.problem-title{font-weight:600;font-size:13px;margin-bottom:6px}
+.problem-desc{font-size:12px;color:var(--text2);line-height:1.6}
+.stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.stack-grid{grid-template-columns:1fr}}
+.stack-group{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.stack-group-header{padding:12px 16px;background:var(--bg4);border-bottom:1px solid var(--border);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text2)}
+.stack-item{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border)}
+.stack-item:last-child{border-bottom:none}
+.stack-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.stack-name{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;flex:1}
+.stack-role{font-size:11px;color:var(--text2)}
+.arch-diagram{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 24px;overflow:hidden}
+.flow-steps{display:grid;gap:0}
+.flow-step{display:grid;grid-template-columns:40px 1fr;gap:0 16px;align-items:start}
+.flow-step-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;flex-shrink:0;position:relative;z-index:1}
+.flow-step-connector{width:2px;height:100%;background:var(--border);margin:0 auto;min-height:24px}
+.flow-step-body{padding:0 0 28px}
+.flow-step-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.flow-step-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.achieve-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.achieve-card{padding:20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);text-align:center}
+.achieve-num{font-size:28px;font-weight:600;line-height:1;margin-bottom:4px}
+.achieve-label{font-size:12px;color:var(--text2)}
+.challenge-list{display:flex;flex-direction:column;gap:16px}
+.challenge{padding:20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius)}
+.challenge-q{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.challenge-badge{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 8px;border-radius:4px;font-weight:500;white-space:nowrap;margin-top:2px}
+.challenge-q-text{font-weight:600;font-size:13px}
+.challenge-a{font-size:13px;color:var(--text2);line-height:1.6}
+code{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--bg4);border:1px solid var(--border);padding:1px 5px;border-radius:4px;color:var(--teal)}
+svg text{font-family:'Manrope',sans-serif}
+.timeline{position:relative;padding-left:24px}
+.timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:24px}
+.tl-dot{position:absolute;left:-24px;top:6px;width:14px;height:14px;border-radius:50%;border:2px solid;background:var(--bg)}
+.tl-month{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.tl-items{font-size:13px;color:var(--text2)}
+.tl-items li{margin-bottom:3px;padding-left:4px}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#overview" class="active">Обзор</a>
+  <a href="#problem">Задача</a>
+  <a href="#stack">Стек</a>
+  <a href="#arch">Архитектура</a>
+  <a href="#sync">Синхронизация</a>
+  <a href="#challenges">Решения</a>
+  <a href="#results">Результаты</a>
+</nav>
+
+<section class="hero" id="overview">
+  <div class="hero-label">Коммерческий проект · 2026</div>
+  <h1>YClients × <span>Bitrix24</span><br>Integration Platform</h1>
+  <div class="hero-sub">Двунаправленная real-time интеграция между CRM Bitrix24 и сервисом онлайн-записи YClients для сети медицинских клиник. Виджет встроен непосредственно в карточку сделки — менеджеры управляют записями пациентов, не покидая CRM.</div>
+  <div class="tags">
+    <span class="tag tag-blue">Laravel 12</span>
+    <span class="tag tag-teal">Nuxt 4 / Vue 3</span>
+    <span class="tag tag-amber">TypeScript</span>
+    <span class="tag tag-purple">WebSockets / Reverb</span>
+    <span class="tag tag-coral">Bitrix24 SDK</span>
+    <span class="tag tag-green">YClients API</span>
+    <span class="tag tag-blue">Redis · Queue Workers</span>
+    <span class="tag tag-teal">Pinia · TailwindCSS</span>
+    <span class="tag tag-amber">Supervisor · Nginx</span>
+  </div>
+  <div class="role-card">
+    <div class="role-icon">⚙</div>
+    <div>
+      <div class="role-title">Fullstack Developer — единственный разработчик</div>
+      <div class="role-sub">Архитектура · Backend API · Frontend виджет · DevOps · Документация · Февраль–март 2026</div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="section-label">Постановка задачи</div>
+  <h2>Какую проблему решает система</h2>
+  <div class="section-intro">Клиника использует YClients для онлайн-записи и Bitrix24 как CRM. Данные существовали независимо — менеджеры переключались между двумя системами вручную, что порождало ошибки и потерю времени.</div>
+  <div class="problem-grid">
+    <div class="problem-card p-red"><div class="problem-title">Ручная синхронизация</div><div class="problem-desc">Менеджер вносил изменения в YClients, затем вручную обновлял сделку в Bitrix24. При нагрузке данные расходились.</div></div>
+    <div class="problem-card p-amber"><div class="problem-title">Потеря контекста</div><div class="problem-desc">Для создания записи нужно было открыть YClients отдельно — сотрудник терял контекст сделки и историю клиента.</div></div>
+    <div class="problem-card p-blue"><div class="problem-title">Нет автоматизации воронки</div><div class="problem-desc">Стадии сделки не отражали реальный статус визита. «Клиент пришёл» в YClients не двигало воронку в Bitrix24.</div></div>
+    <div class="problem-card p-purple"><div class="problem-title">Двойное бронирование</div><div class="problem-desc">Без real-time обновлений расписание устаревало — два менеджера могли записать клиентов на одно время.</div></div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="section-label">Технологии</div>
+  <h2>Технологический стек</h2>
+  <div class="section-intro">Архитектура разделена на три слоя: backend API на Laravel, SPA-виджет на Nuxt 4, и серверная инфраструктура с real-time слоем.</div>
+  <div class="stack-grid">
+    <div class="stack-group">
+      <div class="stack-group-header">Backend</div>
+      <div class="stack-item"><div class="stack-dot" style="background:#4a9eff"></div><span class="stack-name">Laravel 12</span><span class="stack-role">Core framework</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#4a9eff"></div><span class="stack-name">PHP 8.4</span><span class="stack-role">Runtime</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#2dd4bf"></div><span class="stack-name">Laravel Queues</span><span class="stack-role">Async jobs</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#2dd4bf"></div><span class="stack-name">Laravel Reverb</span><span class="stack-role">WebSocket server</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#a78bfa"></div><span class="stack-name">bitrix24/b24phpsdk</span><span class="stack-role">Bitrix24 API</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#f59e0b"></div><span class="stack-name">MySQL + Redis</span><span class="stack-role">DB + Cache/Queue</span></div>
+    </div>
+    <div class="stack-group">
+      <div class="stack-group-header">Frontend</div>
+      <div class="stack-item"><div class="stack-dot" style="background:#2dd4bf"></div><span class="stack-name">Nuxt 4 (SPA)</span><span class="stack-role">Framework</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#2dd4bf"></div><span class="stack-name">Vue 3 + TypeScript</span><span class="stack-role">UI layer</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#a78bfa"></div><span class="stack-name">Pinia</span><span class="stack-role">State management</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#fb923c"></div><span class="stack-name">@bitrix24/b24ui-nuxt</span><span class="stack-role">Design system</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#f59e0b"></div><span class="stack-name">TailwindCSS</span><span class="stack-role">Styling</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#4a9eff"></div><span class="stack-name">Laravel Echo</span><span class="stack-role">WebSocket client</span></div>
+    </div>
+    <div class="stack-group">
+      <div class="stack-group-header">Infrastructure</div>
+      <div class="stack-item"><div class="stack-dot" style="background:#22c55e"></div><span class="stack-name">Nginx</span><span class="stack-role">Reverse proxy + WSS</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#22c55e"></div><span class="stack-name">PHP-FPM</span><span class="stack-role">Process manager</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#22c55e"></div><span class="stack-name">Supervisor</span><span class="stack-role">Worker orchestration</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#f59e0b"></div><span class="stack-name">PM2</span><span class="stack-role">Nuxt process</span></div>
+    </div>
+    <div class="stack-group">
+      <div class="stack-group-header">Моя роль</div>
+      <div class="stack-item"><div class="stack-dot" style="background:#4a9eff"></div><span class="stack-name">Backend API</span><span class="stack-role">Полная разработка</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#2dd4bf"></div><span class="stack-name">Frontend виджет</span><span class="stack-role">Полная разработка</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#22c55e"></div><span class="stack-name">Server setup</span><span class="stack-role">Nginx, PHP-FPM, MySQL</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#a78bfa"></div><span class="stack-name">Архитектура</span><span class="stack-role">Проектирование системы</span></div>
+      <div class="stack-item"><div class="stack-dot" style="background:#fb923c"></div><span class="stack-name">Документация</span><span class="stack-role">Technical + API docs</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="arch">
+  <div class="section-label">Системная архитектура</div>
+  <h2>Как устроена система</h2>
+  <div class="section-intro">Три независимых компонента взаимодействуют через строго определённые интерфейсы. Laravel API — единственная точка входа, изолирующая внешние платформы друг от друга.</div>
+  <div class="arch-diagram">
+    <svg width="100%" viewBox="0 0 800 420" role="img">
+      <title>Архитектура интеграции YClients и Bitrix24</title>
+      <desc>Три слоя: Bitrix24 CRM слева, Laravel API посередине, YClients справа.</desc>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <rect x="20" y="20" width="190" height="380" rx="12" fill="#0a1f3d" stroke="#1a4080" stroke-width="1"/>
+      <text x="115" y="46" text-anchor="middle" font-size="10" font-weight="600" fill="#4a9eff" letter-spacing="0.08em" font-family="Manrope,sans-serif">BITRIX24</text>
+      <rect x="34" y="58" width="162" height="50" rx="8" fill="#0d2a54" stroke="#1a4080" stroke-width="0.5"/>
+      <text x="115" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#e8ecf4" font-family="Manrope,sans-serif">Карточка сделки</text>
+      <text x="115" y="97" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">Deal context</text>
+      <rect x="34" y="120" width="162" height="50" rx="8" fill="#0d2a54" stroke="#4a9eff" stroke-width="1"/>
+      <text x="115" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#4a9eff" font-family="Manrope,sans-serif">Виджет (SPA)</text>
+      <text x="115" y="159" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">Nuxt 3 / Vue 3 / Pinia</text>
+      <rect x="34" y="182" width="162" height="44" rx="8" fill="#0d2a54" stroke="#1a4080" stroke-width="0.5"/>
+      <text x="115" y="201" text-anchor="middle" font-size="11" font-weight="600" fill="#e8ecf4" font-family="Manrope,sans-serif">Роботы Bitrix24</text>
+      <text x="115" y="216" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">Автоматизация воронки</text>
+      <rect x="34" y="238" width="162" height="44" rx="8" fill="#0d2a54" stroke="#1a4080" stroke-width="0.5"/>
+      <text x="115" y="257" text-anchor="middle" font-size="11" font-weight="600" fill="#e8ecf4" font-family="Manrope,sans-serif">Contacts / Deals API</text>
+      <text x="115" y="272" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">Bitrix24 REST</text>
+      <rect x="34" y="294" width="162" height="44" rx="8" fill="#042b28" stroke="#1a5952" stroke-width="0.5"/>
+      <text x="115" y="313" text-anchor="middle" font-size="11" font-weight="600" fill="#2dd4bf" font-family="Manrope,sans-serif">WebSocket Client</text>
+      <text x="115" y="328" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">Laravel Echo · pusher-js</text>
+      <rect x="250" y="20" width="300" height="380" rx="12" fill="#0f1318" stroke="#2a3040" stroke-width="1"/>
+      <text x="400" y="46" text-anchor="middle" font-size="10" font-weight="600" fill="#8b95a8" letter-spacing="0.08em" font-family="Manrope,sans-serif">LARAVEL 12 API</text>
+      <rect x="266" y="58" width="268" height="50" rx="8" fill="#1a1e26" stroke="#2a3040" stroke-width="0.5"/>
+      <text x="400" y="79" text-anchor="middle" font-size="12" font-weight="600" fill="#e8ecf4" font-family="Manrope,sans-serif">Controllers + FormRequests</text>
+      <text x="400" y="96" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">EnsureFrontendApiKey · RateLimiter</text>
+      <rect x="266" y="120" width="128" height="44" rx="8" fill="#1a1e26" stroke="#2a3040" stroke-width="0.5"/>
+      <text x="330" y="140" text-anchor="middle" font-size="11" font-weight="600" fill="#e8ecf4" font-family="Manrope,sans-serif">YClientsService</text>
+      <text x="330" y="155" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">Cache + Token</text>
+      <rect x="406" y="120" width="128" height="44" rx="8" fill="#1a1e26" stroke="#2a3040" stroke-width="0.5"/>
+      <text x="470" y="140" text-anchor="middle" font-size="11" font-weight="600" fill="#e8ecf4" font-family="Manrope,sans-serif">BitrixApiService</text>
+      <text x="470" y="155" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">b24phpsdk · OAuth</text>
+      <rect x="266" y="176" width="268" height="60" rx="8" fill="#052212" stroke="#0a4a1a" stroke-width="0.5"/>
+      <text x="400" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#22c55e" font-family="Manrope,sans-serif">Queue Workers (Redis)</text>
+      <text x="310" y="222" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">YClients→B24</text>
+      <text x="400" y="222" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">B24→YClients</text>
+      <text x="490" y="222" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">Contacts sync</text>
+      <rect x="266" y="248" width="268" height="44" rx="8" fill="#1a0f3d" stroke="#3a2a7a" stroke-width="0.5"/>
+      <text x="400" y="268" text-anchor="middle" font-size="11" font-weight="600" fill="#a78bfa" font-family="Manrope,sans-serif">SyncState (anti-loop)</text>
+      <text x="400" y="283" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">DB diff · prevents infinite cycles</text>
+      <rect x="266" y="304" width="128" height="44" rx="8" fill="#042b28" stroke="#1a5952" stroke-width="0.5"/>
+      <text x="330" y="323" text-anchor="middle" font-size="11" font-weight="600" fill="#2dd4bf" font-family="Manrope,sans-serif">Reverb (WSS)</text>
+      <text x="330" y="338" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">ScheduleUpdated event</text>
+      <rect x="406" y="304" width="128" height="44" rx="8" fill="#1a1e26" stroke="#2a3040" stroke-width="0.5"/>
+      <text x="470" y="323" text-anchor="middle" font-size="11" font-weight="600" fill="#e8ecf4" font-family="Manrope,sans-serif">MySQL + Redis</text>
+      <text x="470" y="338" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">Persist · Cache · Queue</text>
+      <rect x="590" y="20" width="190" height="380" rx="12" fill="#2a1005" stroke="#7a3a15" stroke-width="1"/>
+      <text x="685" y="46" text-anchor="middle" font-size="10" font-weight="600" fill="#fb923c" letter-spacing="0.08em" font-family="Manrope,sans-serif">YCLIENTS</text>
+      <rect x="604" y="58" width="162" height="50" rx="8" fill="#3a1a08" stroke="#7a3a15" stroke-width="0.5"/>
+      <text x="685" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#e8ecf4" font-family="Manrope,sans-serif">Записи / Расписание</text>
+      <text x="685" y="97" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">Records · Sessions API</text>
+      <rect x="604" y="120" width="162" height="44" rx="8" fill="#3a1a08" stroke="#7a3a15" stroke-width="0.5"/>
+      <text x="685" y="141" text-anchor="middle" font-size="11" font-weight="600" fill="#e8ecf4" font-family="Manrope,sans-serif">Клиенты / Услуги</text>
+      <text x="685" y="156" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">Clients · Goods · Staff</text>
+      <rect x="604" y="176" width="162" height="44" rx="8" fill="#3a1a08" stroke="#fb923c" stroke-width="1"/>
+      <text x="685" y="197" text-anchor="middle" font-size="11" font-weight="600" fill="#fb923c" font-family="Manrope,sans-serif">Webhooks</text>
+      <text x="685" y="212" text-anchor="middle" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">record.create · update · delete</text>
+      <line x1="196" y1="140" x2="250" y2="90" stroke="#4a9eff" stroke-width="1" marker-end="url(#arr)" fill="none"/>
+      <line x1="250" y1="100" x2="196" y2="150" stroke="#4a9eff" stroke-width="1" marker-end="url(#arr)" fill="none"/>
+      <line x1="196" y1="204" x2="250" y2="72" stroke="#8b95a8" stroke-width="0.8" stroke-dasharray="4 3" marker-end="url(#arr)" fill="none"/>
+      <line x1="400" y1="108" x2="400" y2="176" stroke="#22c55e" stroke-width="0.8" marker-end="url(#arr)" fill="none"/>
+      <line x1="534" y1="140" x2="604" y2="140" stroke="#fb923c" stroke-width="1" marker-end="url(#arr)" fill="none"/>
+      <line x1="604" y1="155" x2="534" y2="155" stroke="#fb923c" stroke-width="1" marker-end="url(#arr)" fill="none"/>
+      <line x1="604" y1="198" x2="534" y2="198" stroke="#fb923c" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arr)" fill="none"/>
+      <line x1="266" y1="205" x2="196" y2="260" stroke="#8b95a8" stroke-width="0.8" marker-end="url(#arr)" fill="none"/>
+      <line x1="266" y1="322" x2="196" y2="318" stroke="#2dd4bf" stroke-width="1" marker-end="url(#arr)" fill="none"/>
+      <line x1="266" y1="368" x2="296" y2="368" stroke="#4a9eff" stroke-width="1" marker-end="url(#arr)" fill="none"/>
+      <text x="302" y="372" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">HTTP / REST</text>
+      <line x1="366" y1="368" x2="396" y2="368" stroke="#2dd4bf" stroke-width="1" marker-end="url(#arr)" fill="none"/>
+      <text x="402" y="372" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">WebSocket</text>
+      <line x1="458" y1="368" x2="488" y2="368" stroke="#8b95a8" stroke-width="0.8" stroke-dasharray="4 3" marker-end="url(#arr)" fill="none"/>
+      <text x="494" y="372" font-size="10" fill="#8b95a8" font-family="Manrope,sans-serif">Webhook / async</text>
+    </svg>
+  </div>
+</section>
+
+<section id="sync">
+  <div class="section-label">Поток синхронизации</div>
+  <h2>Как работает двусторонняя синхронизация</h2>
+  <div class="section-intro">Все тяжёлые операции обрабатываются асинхронно через очереди. Механизм SyncState исключает циклические обновления между платформами.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+    <div>
+      <div style="font-size:12px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px">YClients → Bitrix24</div>
+      <div class="flow-steps">
+        <div class="flow-step"><div style="display:flex;flex-direction:column;align-items:center"><div class="flow-step-num" style="background:var(--teal-bg);color:var(--teal);border:1px solid #1a5952">1</div><div class="flow-step-connector"></div></div><div class="flow-step-body"><div class="flow-step-title">Webhook от YClients</div><div class="flow-step-desc">При изменении записи YClients отправляет вебхук на наш эндпоинт</div></div></div>
+        <div class="flow-step"><div style="display:flex;flex-direction:column;align-items:center"><div class="flow-step-num" style="background:var(--green-bg);color:var(--green);border:1px solid #0a4a1a">2</div><div class="flow-step-connector"></div></div><div class="flow-step-body"><div class="flow-step-title">200 OK + Job в очередь</div><div class="flow-step-desc">Laravel отвечает немедленно, ставит <code>ProcessYClientsWebhook</code> в Redis</div></div></div>
+        <div class="flow-step"><div style="display:flex;flex-direction:column;align-items:center"><div class="flow-step-num" style="background:var(--purple-bg);color:var(--purple);border:1px solid #3a2a7a">3</div><div class="flow-step-connector"></div></div><div class="flow-step-body"><div class="flow-step-title">SyncState check</div><div class="flow-step-desc">Проверяем — не является ли это отражением нашего обновления</div></div></div>
+        <div class="flow-step"><div style="display:flex;flex-direction:column;align-items:center"><div class="flow-step-num" style="background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue2)">4</div></div><div class="flow-step-body" style="padding-bottom:0"><div class="flow-step-title">Обновление Bitrix24</div><div class="flow-step-desc">Находим сделку по <code>UF_CRM_YC_RECORD_ID</code>, обновляем поля и стадию</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:12px;font-weight:600;color:var(--coral);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px">Bitrix24 → YClients</div>
+      <div class="flow-steps">
+        <div class="flow-step"><div style="display:flex;flex-direction:column;align-items:center"><div class="flow-step-num" style="background:var(--coral-bg);color:var(--coral);border:1px solid #5a2a05">1</div><div class="flow-step-connector"></div></div><div class="flow-step-body"><div class="flow-step-title">Робот Bitrix24</div><div class="flow-step-desc">При смене стадии сделки робот вызывает наш вебхук-эндпоинт</div></div></div>
+        <div class="flow-step"><div style="display:flex;flex-direction:column;align-items:center"><div class="flow-step-num" style="background:var(--green-bg);color:var(--green);border:1px solid #0a4a1a">2</div><div class="flow-step-connector"></div></div><div class="flow-step-body"><div class="flow-step-title">Job + маппинг статуса</div><div class="flow-step-desc"><code>ProcessBitrixRobot</code> определяет целевой статус по таблице соответствия</div></div></div>
+        <div class="flow-step"><div style="display:flex;flex-direction:column;align-items:center"><div class="flow-step-num" style="background:var(--purple-bg);color:var(--purple);border:1px solid #3a2a7a">3</div><div class="flow-step-connector"></div></div><div class="flow-step-body"><div class="flow-step-title">Rate-limited запрос</div><div class="flow-step-desc">RateLimiter 2 req/s с exponential backoff — квоты не превышаются</div></div></div>
+        <div class="flow-step"><div style="display:flex;flex-direction:column;align-items:center"><div class="flow-step-num" style="background:var(--teal-bg);color:var(--teal);border:1px solid #1a5952">4</div></div><div class="flow-step-body" style="padding-bottom:0"><div class="flow-step-title">Real-time обновление UI</div><div class="flow-step-desc">Reverb рассылает <code>ScheduleUpdated</code> — таймлайн обновляется без перезагрузки</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="challenges">
+  <div class="section-label">Нетривиальные задачи</div>
+  <h2>Ключевые архитектурные решения</h2>
+  <div class="section-intro">Задачи, которые потребовали нестандартного подхода или глубокого понимания поведения внешних API.</div>
+  <div class="challenge-list">
+    <div class="challenge"><div class="challenge-q"><span class="challenge-badge" style="background:var(--purple-bg);color:var(--purple);border:1px solid #3a2a7a">Архитектура</span><div class="challenge-q-text">Как исключить бесконечный цикл взаимных обновлений между двумя платформами?</div></div><div class="challenge-a">Первая реализация использовала временный флаг (lock на 30 сек) — ломался при одновременных событиях. Переработал: таблица <code>sync_states</code> хранит хэш последнего применённого состояния. Перед обработкой входящего изменения — сравниваем с последним зафиксированным. Применяем только если данные действительно новые. Детерминированное решение, не зависящее от таймингов.</div></div>
+    <div class="challenge"><div class="challenge-q"><span class="challenge-badge" style="background:var(--amber-bg);color:var(--amber);border:1px solid #5a3a05">Производительность</span><div class="challenge-q-text">Каждый запрос к YClients API занимал ~500 мс только на аутентификацию.</div></div><div class="challenge-a">YClients требует POST /auth перед каждым запросом. Реализовал кэширование <code>user_token</code> через <code>Cache::remember</code>. При 401 — инвалидация и автоповтор с новым токеном. Параллельно объединил 5–6 последовательных запросов при открытии виджета в единый <code>/init_edit</code>.</div></div>
+    <div class="challenge"><div class="challenge-q"><span class="challenge-badge" style="background:var(--teal-bg);color:var(--teal);border:1px solid #1a5952">Frontend</span><div class="challenge-q-text">Таймлайн расписания: слоты накладывались при записях переменной длины.</div></div><div class="challenge-a">Исходная реализация на <code>position: absolute</code> не справлялась с сессиями разной длины. Переписал на CSS Flex flow layout на основе сессий YClients API. Алгоритм округления свободных интервалов до 15 минут. Утилиты вынес в <code>utils/sessions.ts</code> — единый источник истины для всех компонентов.</div></div>
+    <div class="challenge"><div class="challenge-q"><span class="challenge-badge" style="background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue2)">Real-time</span><div class="challenge-q-text">Как обновлять расписание у всех менеджеров при изменении записи без polling?</div></div><div class="challenge-a">Laravel Reverb как WebSocket-сервер. Событие <code>ScheduleUpdated</code> транслируется на канал <code>schedule.{company}.{staff}.{date}</code> — точечно, только нужным менеджерам. Composable <code>useScheduleRealtime</code> автоматически подписывается и отписывается при навигации. Reverb под Supervisor — стабильный uptime.</div></div>
+    <div class="challenge"><div class="challenge-q"><span class="challenge-badge" style="background:var(--coral-bg);color:var(--coral);border:1px solid #5a2a05">API limits</span><div class="challenge-q-text">YClients ограничивает до 5 req/s — при пиковой нагрузке возникали ошибки 429.</div></div><div class="challenge-a">Реализовал <code>waitForRateLimit</code> с exponential backoff: проверка каждые 100 мс до 3 секунд. Именованный RateLimiter <code>yclients_external</code> применяется к Queue Workers — никогда не превышают 2 req/s. Входящие вебхуки защищены отдельным throttle-middleware.</div></div>
+  </div>
+</section>
+
+<section id="results" style="border-bottom:none">
+  <div class="section-label">Результаты</div>
+  <h2>Что реализовано за февраль–март 2026</h2>
+  <div class="section-intro">333 часа разработки. Единственный разработчик — от пустого репозитория до рабочей системы с real-time синхронизацией.</div>
+  <div class="achieve-grid" style="margin-bottom:32px">
+    <div class="achieve-card"><div class="achieve-num" style="color:var(--blue)">333 ч</div><div class="achieve-label">Суммарные трудозатраты<br>февраль + март 2026</div></div>
+    <div class="achieve-card"><div class="achieve-num" style="color:var(--teal)">3 Job</div><div class="achieve-label">Типа фоновых заданий<br>с автоповтором</div></div>
+    <div class="achieve-card"><div class="achieve-num" style="color:var(--green)">20/20</div><div class="achieve-label">Автотестов проходят<br>без внешних запросов</div></div>
+    <div class="achieve-card"><div class="achieve-num" style="color:var(--amber)">5→1</div><div class="achieve-label">Запросов при загрузке<br>виджета</div></div>
+  </div>
+  <div style="font-size:13px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px">Хронология</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot" style="border-color:var(--blue);background:var(--blue-bg)"></div><div class="tl-month" style="color:var(--blue)">Февраль 2026 · 179 ч</div><ul class="tl-items"><li>Настройка сервера: Nginx, PHP-FPM 8.3, MySQL, Node.js</li><li>Интеграция Bitrix24 PHP SDK, OAuth 2.0, модель B24Auth</li><li>Двусторонняя синхронизация: контакты, статусы, воронка</li><li>Система очередей: 3 Job-класса с retry и failed_jobs</li><li>SPA-виджет Nuxt 3, консолидированный /init_edit</li><li>Middleware авторизации, FormRequests, Rate Limiting</li><li>Тестовая инфраструктура: Http::fake, Queue::fake — 13 тестов</li><li>SyncState anti-loop: переход на DB-диффинг состояний</li><li>Таймлайн: sessions-based flex layout, 15-мин. слоты</li></ul></div>
+    <div class="tl-item"><div class="tl-dot" style="border-color:var(--teal);background:var(--teal-bg)"></div><div class="tl-month" style="color:var(--teal)">Март 2026 · 154 ч</div><ul class="tl-items"><li>Глобальный рефакторинг на TypeScript + Pinia Store</li><li>Sessions API: sessions.ts, occupancy-aware slot selection</li><li>RecordDialog: полноценный edit mode с PUT-запросами</li><li>Инлайновые счётчики услуг, статус посещаемости в форме</li><li>Backend: get_deals_with_products за 2 запроса вместо N</li><li>WebSocket real-time: Laravel Reverb + ScheduleUpdated event</li><li>useScheduleRealtime: авто-подписка по каналам staff/date</li><li>Supervisor: laravel-worker + reverb демоны, log rotation</li></ul></div>
+  </div>
+</section>
+
+<script>
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const a = document.querySelector('nav a[href="#' + e.target.id + '"]');
+      if(a) { a.classList.add('active'); a.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); }
+    }
+  });
+}, {rootMargin:'-30% 0px -60% 0px'});
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
